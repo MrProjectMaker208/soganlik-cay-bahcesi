@@ -1,0 +1,281 @@
+/* ==========================================================
+   Soğanlık Çay Bahçesi – shared stylesheet
+   One CSS file is used by all four pages so the site looks
+   consistent. Colours are stored as variables at the top so
+   they can be changed in one place.
+   ========================================================== */
+
+:root {
+    --tea-red: #c1121f;      /* main colour – strong Turkish tea red */
+    --navy: #14325c;         /* second colour – dark Istanbul blue */
+    --navy-dark: #0b1f3a;    /* darker blue for gradients and footer */
+    --cream: #fbf6ee;        /* page background */
+    --gold: #e0a83c;         /* accent – buttons, small details */
+    --text: #22262e;         /* main text colour */
+    --white: #ffffff;
+
+    --heading-font: "Playfair Display", Georgia, serif;
+    --body-font: "Lato", Arial, sans-serif;
+}
+
+/* ---------- Basic reset ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--body-font);
+    background-color: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+    /* these 3 lines keep the footer at the bottom on short pages */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3 {
+    font-family: var(--heading-font);
+    line-height: 1.2;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Keeps content from stretching too wide on big screens */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ---------- Header and navigation ---------- */
+header {
+    background-color: var(--tea-red);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.logo {
+    font-family: var(--heading-font);
+    font-size: 1.6rem;
+    color: var(--white);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a.active {
+    border-bottom-color: var(--gold);
+}
+
+/* ---------- Hero (big banner on the home page) ----------
+   The photo assets/garden.jpg fills the banner. A dark blue
+   layer on the left side keeps the white text readable, and
+   fades out to the right so the tea glass in the photo shows. */
+.hero {
+    background-color: var(--navy);
+    background-image:
+        linear-gradient(90deg, rgba(11, 31, 58, 0.92) 0%, rgba(20, 50, 92, 0.65) 45%, rgba(20, 50, 92, 0) 75%),
+        url("assets/garden.jpg");
+    background-size: cover;
+    background-position: center 88%;
+    color: var(--white);
+    padding: 110px 0;
+}
+
+.hero-text {
+    max-width: 560px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 28px;
+    opacity: 0.9;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+    display: inline-block;
+    background-color: var(--gold);
+    color: var(--text);
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.button:hover {
+    background-color: #f2c060;
+}
+
+.button.outline {
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+    margin-left: 10px;
+}
+
+.button.outline:hover {
+    background-color: var(--white);
+    color: var(--navy);
+}
+
+/* ---------- General sections ---------- */
+section {
+    padding: 64px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    color: var(--tea-red);
+    margin-bottom: 12px;
+}
+
+.section-intro {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 40px;
+}
+
+/* ---------- Feature cards (3 boxes side by side) ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    border-top: 5px solid var(--navy);
+}
+
+.card .icon {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+/* ---------- Opening hours ---------- */
+.hours {
+    background-color: var(--white);
+}
+
+.hours-box {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.hours-box h3 {
+    color: var(--navy);
+    margin-bottom: 4px;
+}
+
+.hours-box p {
+    font-size: 1.3rem;
+}
+
+/* ---------- Empty inner pages (filled in later weeks) ---------- */
+.blank-page {
+    background-color: var(--white);
+    padding: 64px 0;
+}
+
+.blank-page h1 {
+    color: var(--navy);
+    font-size: 2.4rem;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    background-color: var(--navy-dark);
+    color: #c9d3e0;
+    text-align: center;
+    padding: 28px 0;
+    font-size: 0.95rem;
+}
+
+/* ---------- Mobile layout (screens narrower than 768px) ---------- */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+    }
+
+    nav ul {
+        gap: 18px;
+    }
+
+    /* on phones the blue layer covers the whole photo */
+    .hero {
+        background-image:
+            linear-gradient(rgba(11, 31, 58, 0.75), rgba(11, 31, 58, 0.75)),
+            url("assets/garden.jpg");
+        text-align: center;
+        padding: 80px 0;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .button.outline {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
