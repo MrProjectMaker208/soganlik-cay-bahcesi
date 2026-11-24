@@ -27,10 +27,61 @@
         </div>
     </header>
 
-    <main class="blank-page">
-        <div class="container">
-            <h1>Contact</h1>
-        </div>
+    <main>
+        <section>
+            <div class="container">
+                <h1 class="section-title">Contact us</h1>
+                <p class="section-intro">Questions, group bookings or just want to know when we are open? Get in touch, or find us on the map.</p>
+
+                <div class="contact-layout">
+
+                    <!-- Contact details -->
+                    <div class="contact-card">
+                        <h2>Get in touch</h2>
+                        <dl class="contact-list">
+                            <dt>📍 Address</dt>
+                            <dd>Soğanlık Mah., Kartal<br>34880 Istanbul, Türkiye</dd>
+
+                            <dt>📞 Phone</dt>
+                            <dd><a href="tel:+902160000000">+90 216 000 00 00</a></dd>
+
+                            <dt>✉️ Email</dt>
+                            <dd><a href="mailto:info@soganlikcaybahcesi.com">info@soganlikcaybahcesi.com</a></dd>
+
+                            <dt>🕒 Opening hours</dt>
+                            <dd>Weekdays 08:00 – 23:00<br>Weekends 08:00 – 00:00</dd>
+                        </dl>
+                    </div>
+
+                    <!-- Clickable map -->
+                    <div class="map-card">
+                        <h2>Find us in Istanbul</h2>
+                        <p class="map-hint">Click the red dot to see where the tea garden is.</p>
+
+                        <div class="map-wrap">
+                            <img src="assets/istanbul-map.jpg" alt="Map of Istanbul" class="istanbul-map">
+
+                            <!-- The red dot. Change left and top to move it onto Kartal -->
+                            <button type="button" class="map-dot" id="kartal-dot" aria-label="Kartal – show info about Soğanlık Çay Bahçesi" style="left: 76%; top: 84%;"></button>
+                            <span class="map-label" style="left: 76%; top: 84%;">Kartal</span>
+                        </div>
+
+                        <!-- Pop-up box: hidden until the red dot is clicked -->
+                        <dialog class="map-dialog" id="map-dialog">
+                            <div class="map-dialog-content">
+                                <button type="button" class="map-close" id="map-close" aria-label="Close">✕</button>
+                                <h3>Soğanlık Çay Bahçesi</h3>
+                                <p>Soğanlık Mah., Kartal, Istanbul</p>
+                                <p>A traditional tea garden with shady outdoor seating, fresh simit and tea served all day.</p>
+                                <p><strong>Open:</strong> 08:00 – 23:00 (weekends until 00:00)</p>
+                                <p><strong>Phone:</strong> +90 216 000 00 00</p>
+                            </div>
+                        </dialog>
+                    </div>
+
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Footer (same on every page) -->
@@ -40,6 +91,9 @@
             <p>YBS215 Introduction to Web Design · Course project by Hasbi Yusuf Esen</p>
         </div>
     </footer>
+
+    <!-- The script goes at the end so the map already exists when it runs -->
+    <script src="script.js"></script>
 
 </body>
 </html>

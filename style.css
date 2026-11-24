@@ -279,3 +279,248 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================
+   Added for meeting 2: booking form, About page, Contact page
+   ========================================================== */
+
+/* ---------- Booking form (hidden until "Book a table" is clicked) ---------- */
+.booking {
+    display: inline-block;
+    vertical-align: top;
+}
+
+.booking summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.booking summary::-webkit-details-marker {
+    display: none;
+}
+
+.booking-form {
+    background-color: var(--white);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 14px;
+    width: 320px;
+    max-width: 100%;
+    text-align: left;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.booking-form label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin: 10px 0 4px;
+}
+
+.booking-form input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #c9c9c9;
+    border-radius: 6px;
+    font-family: var(--body-font);
+    font-size: 1rem;
+}
+
+.booking-form .button {
+    margin-top: 18px;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-family: var(--body-font);
+    font-size: 1rem;
+}
+
+/* ---------- About page ---------- */
+.about-story {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.about-story p {
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.gallery figure {
+    background-color: var(--cream);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.gallery figcaption {
+    padding: 12px 14px;
+    text-align: center;
+    color: var(--navy);
+    font-weight: bold;
+}
+
+/* ---------- Contact page ---------- */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.contact-card,
+.map-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    border-top: 5px solid var(--navy);
+}
+
+.contact-card h2,
+.map-card h2 {
+    color: var(--navy);
+    font-size: 1.6rem;
+    margin-bottom: 14px;
+}
+
+.contact-list dt {
+    font-weight: bold;
+    color: var(--tea-red);
+    margin-top: 14px;
+}
+
+.contact-list dd {
+    margin-left: 0;
+}
+
+.contact-list a {
+    color: var(--navy);
+}
+
+.map-hint {
+    margin-bottom: 14px;
+}
+
+/* The map image with the red dot on top */
+.map-wrap {
+    position: relative;
+}
+
+.istanbul-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.map-dot {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;   /* centres the dot on its position */
+    background-color: var(--tea-red);
+    border: 3px solid var(--white);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.map-dot:hover {
+    background-color: #e0202e;
+}
+
+.map-dot:focus {
+    outline: 3px solid var(--gold);
+}
+
+.map-label {
+    position: absolute;
+    margin: 12px 0 0 -20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: var(--navy);
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 1px 6px;
+    border-radius: 4px;
+    pointer-events: none;   /* so it doesn't block clicks on the dot */
+}
+
+/* The pop-up box. ::backdrop is the grey layer behind it */
+.map-dialog {
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    width: 90%;
+    max-width: 420px;
+    margin: auto;
+    background-color: var(--white);
+    color: var(--text);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.map-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.map-dialog-content {
+    position: relative;
+    padding: 24px 26px;
+    border-top: 5px solid var(--tea-red);
+    border-radius: 12px;
+}
+
+.map-dialog h3 {
+    color: var(--tea-red);
+    margin-bottom: 8px;
+}
+
+.map-dialog p {
+    margin-bottom: 6px;
+}
+
+.map-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--navy);
+}
+
+/* ---------- Mobile additions ---------- */
+@media (max-width: 768px) {
+    .booking {
+        display: block;
+        margin-top: 10px;
+    }
+
+    .booking-form {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+}
